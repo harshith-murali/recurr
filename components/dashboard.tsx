@@ -72,7 +72,7 @@ export function Dashboard({ dataset, source, commitments, graph }: DashboardProp
   const openItem = active.find((item) => item.id === openId) ?? null;
 
   return (
-    <main className="paytrace-shell">
+    <main className="recurr-shell">
       <div className="product-chrome">
         <header className="product-bar">
           <MobileNavigation screens={screens} current={screen} onSelect={setScreen} />
