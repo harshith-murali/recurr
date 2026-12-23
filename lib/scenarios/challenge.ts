@@ -51,7 +51,7 @@ export function prepareChallenge(
     const amount = old ? item.previousAmount : item.amount;
     patch.notifications = [
       {
-        noticeId: `PT-CHALLENGE-${action}-${transaction.txnId}`,
+        noticeId: `RC-CHALLENGE-${action}-${transaction.txnId}`,
         sentOn,
         channel: "email",
         sender: "synthetic@recurr.demo",

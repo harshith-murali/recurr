@@ -107,15 +107,3 @@ export function loadFixtures(): Dataset {
     dictionary: readDictionary()
   };
 }
-
-/** The six PayPal rows. They must become two commitments, and they are not Priya's year. */
-export function loadParserFixtures(): Dataset {
-  return {
-    asOf: AS_OF,
-    statement: readStatement("parser-fixtures.csv"),
-    notifications: [],
-    usage: [],
-    mandates: [],
-    dictionary: readDictionary()
-  };
-}

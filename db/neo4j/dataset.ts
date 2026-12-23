@@ -59,8 +59,8 @@ function text(value: unknown): string {
 /**
  * Reads the evidence graph back into the Dataset shape, then asks Cypher
  * for the commitments the screens render, and for the relationship findings
- * the evidence graph page shows. The CSV fallback uses lib/payments/engine.ts; tests/cypher/cypher.test.ts
- * holds the two engines to the same answer.
+ * the evidence graph page shows. The CSV fallback uses lib/payments/engine.ts
+ * with the same thresholds from lib/payments/rules.ts.
  */
 export async function loadDatasetFromNeo4j(): Promise<LoadedDataset> {
   const driver = getNeo4jDriver();

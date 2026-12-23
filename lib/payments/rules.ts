@@ -5,7 +5,7 @@
  * must never drift between lib/payments/engine.ts (the offline CSV path) and
  * db/neo4j/analyze.ts (live Cypher). The engine imports them directly; the
  * Cypher query receives RULES as the $rules parameter, so a change here moves
- * both. tests/cypher/cypher.test.ts asserts the two engines then agree field by field.
+ * both. tests/engine.test.ts covers the offline path.
  */
 import type { AmountPattern, Cadence, CommitmentKind, Instrument, Mechanism, Signal } from "./types";
 

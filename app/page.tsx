@@ -18,8 +18,8 @@ const fixtureSource: SourceInfo = {
 
 /**
  * Live mode is Neo4j: the evidence graph holds the rows, and Cypher decides
- * the commitments the screens render. The CSV fixture is offline-only — so a
- * reviewer without a running Neo4j can still open the prototype. It is not the scored path.
+ * the commitments the screens render. The CSV fixture is the offline path, so
+ * the prototype still opens for anyone without a running Neo4j.
  */
 function fixtureFallback(note: string): SourceInfo {
   return { ...fixtureSource, note };
