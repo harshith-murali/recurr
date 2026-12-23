@@ -98,4 +98,4 @@ The tests cover the offline engine, the what-if scenarios and API input handling
 
 ## Team TAPORIS
 
-Harshith M, Adithya Patil, Hanish Adhi and Harshith Divakar, with code contributions from Adhyay Ravishankar.
+Harshith M, Adithya Patil, Hanish Adhi and Harshith Divakar.
