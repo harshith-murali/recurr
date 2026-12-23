@@ -6,9 +6,9 @@ We wanted to help people see not only what was flagged, but also the evidence be
 
 ## What it does
 
-Recurr brings together payment records, user-authorized email evidence, mandates, and app usage to help identify recurring payments and flag charges for review. Email can provide receipts, renewal notices, and price-change messages. Those signals can be matched with payment records to explain why a charge was flagged.
+Recurr brings together statement lines, payment messages, mandates, and app-usage records to help identify recurring payments and flag charges for review. Messages can carry receipts, renewal notices, and price changes. Those signals are matched with payment records to explain why a charge was flagged.
 
-With the user’s permission, the Android companion also reports screen-time summaries for known paid apps: when an app was last opened and how many minutes it was used in the past 30 days. If recurring charges continue while recent app use is very low or absent, Recurr can flag the payment as **potentially unused**. Screen time is supporting evidence for review; it does not prove that a subscription should be cancelled.
+Usage records show when a service was last opened. If charges continue for more than 90 days after that, Recurr flags the payment as **potentially unused**. Usage is supporting evidence for review; it does not prove that a subscription should be cancelled.
 
 The dashboard includes All payments, Issues, Cancel paths, Annual, and Evidence graph views. It also supports simulated autopay and what-if scenarios. The prototype uses synthetic records for its demo, and its cancellation guidance does not cancel payments.
 
@@ -16,7 +16,7 @@ The dashboard includes All payments, Issues, Cancel paths, Annual, and Evidence 
 
 We built the web dashboard with Next.js, React, and TypeScript. Neo4j and Cypher connect payments with merchants, mandates, notices, and usage records so a finding can be explored alongside its evidence.
 
-The project also includes a read-only Gmail connection for payment-related messages and an Android companion that can send bank SMS and app-usage summaries with the user’s permission. The dashboard prototype can run on synthetic CSV data, so it can be demonstrated without connecting real accounts.
+The prototype runs on synthetic CSV data, so it can be demonstrated without connecting real accounts. Importing real statements, email, or SMS is not part of this version.
 
 ## Challenges we ran into
 
@@ -28,7 +28,7 @@ We also had to account for the fact that stopping an automatic payment does not 
 
 We’re proud that Recurr connects a flagged payment to the records that help explain it, rather than showing an unexplained warning. The evidence graph, payment details, and what-if flow make it possible to inspect why a charge needs attention.
 
-We also brought email, payment, and app-usage evidence into the same product story, while keeping the demo usable with synthetic data.
+We also brought message, payment, and app-usage evidence into the same view, using synthetic data throughout.
 
 ## What we learned
 
@@ -36,7 +36,7 @@ We learned that recurring-payment insights are more useful when people can inspe
 
 ## What's next for Recurr
 
-Our next step is to make payment detection more complete and easier to correct. We plan to link an SMS and a bank-statement entry when they refer to the same debit, so it’s counted only once. When a merchant name is unknown or a match is uncertain, Recurr should show that uncertainty and let the user supply or confirm a name. We’ll expand the hand-curated merchant dictionary to cover more payment descriptions.
+Our next step is to import real records with the user’s consent, starting with bank statements, and to make detection easier to correct. We plan to link an SMS and a bank-statement entry when they refer to the same debit, so it’s counted only once. When a merchant name is unknown or a match is uncertain, Recurr should show that uncertainty and let the user supply or confirm a name. We’ll expand the hand-curated merchant dictionary to cover more payment descriptions.
 
 We also want to catch more situations that can be missed by simple recurring-charge checks: gradual price increases, introductory prices ending, failed debits followed by retries, overlapping subscriptions, and charges that continue after someone reports a payment stopped. Renewal dates and an upcoming-debits calendar would help people review what’s due before the next charge. These are planned improvements for future iterations.
 
